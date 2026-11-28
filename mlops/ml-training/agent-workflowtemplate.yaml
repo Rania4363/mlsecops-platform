@@ -4,6 +4,10 @@ metadata:
   name: churn-agent-observe
   namespace: ml-training
 spec:
+  arguments:
+    parameters:
+      - name: llm-mode
+        value: explain
   entrypoint: observe
   serviceAccountName: argo-workflow-runner
   ttlStrategy:
@@ -15,6 +19,8 @@ spec:
         env:
           - name: MLFLOW_TRACKING_URI
             value: http://mlflow.mlflow:5000
+          - name: LLM_MODE
+            value: "{{workflow.parameters.llm-mode}}"
         resources:
           requests:
             cpu: 250m
