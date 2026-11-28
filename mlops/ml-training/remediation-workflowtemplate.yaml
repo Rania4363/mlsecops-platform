@@ -92,7 +92,7 @@ spec:
 
     - name: promote
       container:
-        image: ghcr.io/rania4363/churn-agent:5@sha256:839bcb15b9979532625a09d9b3582200b53921724973d34efd561fac05cea01c
+        image: ghcr.io/rania4363/churn-agent:6@sha256:76aff4bfcd08c4fcc107092ba866fec8674457f2c7e8f734088c5b2b2804ef08
         command: ["python", "promote.py"]
         env:
           - name: MLFLOW_TRACKING_URI
