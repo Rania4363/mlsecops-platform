@@ -15,7 +15,7 @@ spec:
   templates:
     - name: observe
       container:
-        image: ghcr.io/rania4363/churn-agent:7@sha256:628d6dcdb4fb8e4f94077deea9a5042a44e0596c6f7efeda651af7a44b02a853
+        image: ghcr.io/rania4363/churn-agent:8@sha256:444f719ab7fc4cea8ee046cfe49bb4194e9f9a358761f7a8a6877b03a09e0ede
         env:
           - name: MLFLOW_TRACKING_URI
             value: http://mlflow.mlflow:5000
