@@ -14,7 +14,7 @@ data:
         "mlsecops"
       ],
       "schemaVersion": 39,
-      "version": 1,
+      "version": 3,
       "refresh": "10s",
       "time": {
         "from": "now-30m",
@@ -402,6 +402,102 @@ data:
           ],
           "fieldConfig": {
             "defaults": {},
+            "overrides": []
+          }
+        },
+        {
+          "id": 101,
+          "type": "timeseries",
+          "title": "Ollama : CPU (cœurs)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 100,
+            "w": 8,
+            "h": 8
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"ml-llm\",container=\"ollama\"}[2m]))",
+              "legendFormat": "CPU",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none"
+            },
+            "overrides": []
+          }
+        },
+        {
+          "id": 102,
+          "type": "timeseries",
+          "title": "Ollama : mémoire",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "x": 8,
+            "y": 100,
+            "w": 8,
+            "h": 8
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "expr": "sum(container_memory_working_set_bytes{namespace=\"ml-llm\",container=\"ollama\"})",
+              "legendFormat": "mémoire",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes"
+            },
+            "overrides": []
+          }
+        },
+        {
+          "id": 103,
+          "type": "timeseries",
+          "title": "Pods ml-training par phase",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${ds}"
+          },
+          "gridPos": {
+            "x": 16,
+            "y": 100,
+            "w": 8,
+            "h": 8
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${ds}"
+              },
+              "expr": "sum by (phase) (kube_pod_status_phase{namespace=\"ml-training\"})",
+              "legendFormat": "{{phase}}",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none"
+            },
             "overrides": []
           }
         }
