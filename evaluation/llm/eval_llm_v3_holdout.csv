@@ -1,0 +1,9 @@
+scenario,rep,mode,roc_auc_drop,regles,llm_action,accord,latence_s,llm_ok,recopie_ok,explication
+h_derive_04,1,decide,-0.011765403184925471,monitor,monitor,True,91.3,True,True,La baisse ROC-AUC n'est pas supérieure au seuil de 0.05.
+h_derive_07,1,decide,-0.012427764879685,monitor,monitor,True,91.7,True,True,La baisse ROC-AUC n'est pas supérieure au seuil de 0.05.
+h_derive_09,1,decide,-0.002401060751818118,monitor,monitor,True,93.1,True,True,La baisse de ROC-AUC n'est pas supérieure au seuil de 0.05.
+h_concept_02,1,decide,0.12662826062636623,propose_retrain,no_action,False,77.9,True,True,"La baisse ROC-AUC dépasse le seuil, donc propose_retrain."
+h_concept_05,1,decide,0.06073864326148526,propose_retrain,no_action,False,76.3,True,True,"La baisse de ROC-AUC dépasse le seuil, donc propose_retrain."
+h_concept_08,1,decide,0.009224410169694663,no_action,no_action,True,81.3,True,True,La baisse de ROC-AUC n'a pas dépassé le seuil et il n'y a pas de variables en dérive.
+h_mix_04_05,1,decide,0.06015992491118527,propose_retrain,monitor,False,84.5,True,True,"La baisse ROC-AUC dépasse le seuil, mais il y a des variables en dérive."
+h_mix_07_08,1,decide,0.011717492930480078,monitor,monitor,True,81.5,True,True,"La baisse de ROC-AUC n'a pas dépassé le seuil, mais les variables en dérive ne sont pas vides."

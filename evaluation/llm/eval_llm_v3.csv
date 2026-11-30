@@ -1,0 +1,10 @@
+scenario,rep,mode,roc_auc_drop,regles,llm_action,accord,latence_s,llm_ok,recopie_ok,explication
+sans_derive,1,decide,-0.028492042978562893,no_action,no_action,True,26.0,True,True,La baisse ROC-AUC n'est pas supérieure au seuil de 0.05.
+derive_faible,1,decide,-0.013033201170335795,no_action,no_action,True,49.4,True,True,La baisse de ROC-AUC n'est pas supérieure au seuil de 0.05.
+derive_moderee,1,decide,1.6545840370585374e-05,monitor,monitor,True,52.4,True,True,"La baisse de ROC-AUC n'a pas dépassé le seuil, mais les variables en dérive sont non vides."
+derive_forte,1,decide,-0.014029126221485999,monitor,monitor,True,51.7,True,True,"La baisse de ROC-AUC n'a pas dépassé le seuil, mais les variables en dérive sont non vides."
+derive_tres_forte,1,decide,-0.016174066037497825,monitor,monitor,True,52.4,True,True,"La baisse de ROC-AUC n'a pas dépassé le seuil, mais les variables en dérive sont non vides."
+concept_forte,1,decide,0.16267088559808074,propose_retrain,no_action,False,76.7,True,True,"La baisse ROC-AUC dépasse le seuil, donc propose_retrain."
+concept_moderee,1,decide,0.1060673971121533,propose_retrain,propose_retrain,True,82.6,True,True,"La baisse ROC-AUC dépasse le seuil, ce qui signifie que la performance du modèle a réellement baissé."
+concept_limite,1,decide,0.04993888398703783,no_action,no_action,True,78.1,True,True,La baisse ROC-AUC n'est pas supérieure au seuil de 0.05.
+derive_et_concept,1,decide,0.11005459511406535,propose_retrain,propose_retrain,True,80.5,True,True,La baisse de ROC-AUC dépasse le seuil et des variables dérivées sont en dérive.

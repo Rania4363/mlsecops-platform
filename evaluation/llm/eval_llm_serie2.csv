@@ -1,0 +1,19 @@
+scenario,rep,mode,roc_auc_drop,regles,llm_action,accord,latence_s,llm_ok,explication
+sans_derive,1,explain,-0.028492042978562893,no_action,,,37.6,True,"Les mesures de dérive (PSI pour tenure et monthly_charges sont inférieures au seuil de dérive (0.2), et aucune baisse de l'AUC ROC n'a été détectée. Donc, il n'y a pas de dérive détectée par le moteur de règles."
+sans_derive,1,decide,-0.028492042978562893,no_action,propose_retrain,False,35.2,True,Le PSI de la variable 'tenure' est élevé (0.003) et la baisse du ROC-AUC est significative (-0.028). Ces indicateurs nécessitent une réévaluation du modèle.
+derive_faible,1,explain,-0.013033201170335795,no_action,,,75.0,True,"Les mesures de dérive (PSI pour tenure, monthly_charges, contract et support_tickets) sont inférieures au seuil de dérive (0.2), et la baisse du AUC ROC est inférieure au seuil de dérive (0.05). Aucune règle de dérive n'a été détectée, donc aucune action n'est nécessaire."
+derive_faible,1,decide,-0.013033201170335795,no_action,propose_retrain,False,85.0,True,"Le PSI pour support_tickets est élevé (0.169) et dépassant le seuil de 0.2, ce qui indique une dérive. De plus, la baisse du ROC-AUC est significative (-0.013) et dépassant le seuil de 0.05. Ces indicateurs suggèrent qu'un réentraînement du modèle est nécessaire pour corriger la dérive."
+derive_moderee,1,explain,1.6545840370585374e-05,monitor,,,,,
+derive_moderee,1,decide,1.6545840370585374e-05,monitor,,,,,
+derive_forte,1,explain,-0.014029126221485999,monitor,,,,,
+derive_forte,1,decide,-0.014029126221485999,monitor,,,,,
+derive_tres_forte,1,explain,-0.016174066037497825,monitor,,,,,
+derive_tres_forte,1,decide,-0.016174066037497825,monitor,,,,,
+concept_forte,1,explain,0.16267088559808074,propose_retrain,,,39.5,True,"Le modèle de dérive des variables n'a pas été détecté, mais le ROC-AUC du modèle champion a baissé de 0.163, ce qui dépasse le seuil de 0.05, indiquant une dérive de concept probable. Cette situation justifie la recommandation de réentraînement."
+concept_forte,1,decide,0.16267088559808074,propose_retrain,propose_retrain,True,84.4,True,"Le PSI pour la variable 'tenure' est de 0.003, qui dépasse le seuil de 0.2. De plus, la baisse du ROC-AUC est de 0.163, qui dépasse le seuil de 0.05. Ces deux indicateurs indiquent une dérive significative. Il est donc recommandé de réentraîner le modèle pour corriger cette dérive."
+concept_moderee,1,explain,0.1060673971121533,propose_retrain,,,68.9,True,"Le modèle de churn a un ROC-AUC du champion qui a baissé de 0.106, dépassant le seuil de baisse de 0.05. Cela indique une dérive de concept, nécessitant un réentraînement pour corriger la relation entre les variables et le churn."
+concept_moderee,1,decide,0.1060673971121533,propose_retrain,propose_retrain,True,65.6,True,"Le PSI pour la variable 'tenure' est de 0.003, qui dépasse le seuil de 0.2. De plus, le seuil de baisse ROC-AUC est atteint avec une baisse de 0.106, ce qui justifie de réentraîner le modèle pour corriger la dérive."
+concept_limite,1,explain,0.04993888398703783,no_action,,,57.3,True,"Les mesures de dérive (PSI pour tenure et monthly_charges sont inférieures au seuil de dérive (0.2), et aucune baisse du AUC ROC n'a été détectée. Donc, le moteur de règles a décidé de ne pas prendre de mesure (no_action)."
+concept_limite,1,decide,0.04993888398703783,no_action,propose_retrain,False,71.9,True,"Le PSI pour la variable 'tenure' est de 0.003, qui dépasse le seuil de 0.2. De plus, la baisse du ROC-AUC est de 0.05, qui dépasse également le seuil de 0.05. Ces indicateurs indiquent qu'il est nécessaire de réentraîner le modèle pour corriger la dérive."
+derive_et_concept,1,explain,0.11005459511406535,propose_retrain,,,,,
+derive_et_concept,1,decide,0.11005459511406535,propose_retrain,,,,,
